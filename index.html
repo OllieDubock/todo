@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4f6bed">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Tasks</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header>
+    <div><h1>Today</h1><p class="sub" id="count"></p></div>
+    <div class="hdr">
+      <button class="link" id="theme" title="Theme: auto / light / dark">Auto</button>
+      <button class="link" id="remind" title="Notify me about tasks that are due">Remind</button>
+      <button class="link" id="historyBtn" title="History and streak">History</button>
+      <button class="link" id="lockBtn" title="Set a PIN or lock now">PIN</button>
+      <button class="link" id="export" title="Back up as JSON">Export</button>
+      <button class="link" id="import" title="Import JSON">Import</button>
+      <button class="link" id="helpBtn" title="Shortcuts and syntax" aria-label="Help">?</button>
+      <input type="file" id="file" accept="application/json,.json" hidden>
+    </div>
+  </header>
+  <div class="bar" id="bar" role="progressbar" aria-label="Completion"><i id="barfill"></i></div>
+
+  <div class="backdrop" id="backdrop"></div>
+  <form id="form" class="sheet">
+    <div class="sheet-head"><span>New task</span><button type="button" class="link" id="closeSheet">Close</button></div>
+    <div class="row">
+      <input type="text" id="input" placeholder="Try: Call mum tomorrow at 5pm !high #home  ( / )" autocomplete="off" maxlength="200" aria-label="New task">
+      <button type="button" class="mic fixed" id="mic" aria-label="Voice input" title="Voice input">🎤</button>
+    </div>
+    <div class="row">
+      <input type="date" id="due" aria-label="Due date">
+      <input type="time" id="time" aria-label="Due time">
+    </div>
+    <div class="row">
+      <select id="pri" aria-label="Priority"><option value="low">Low</option><option value="med" selected>Medium</option><option value="high">High</option></select>
+      <select id="repeat" aria-label="Repeat">
+        <option value="">No repeat</option><option value="daily">Daily</option><option value="weekdays">Weekdays</option><option value="weekly">Weekly</option><option value="biweekly">Every 2 weeks</option><option value="monthly">Monthly</option>
+      </select>
+    </div>
+    <div class="row">
+      <input type="text" id="tag" placeholder="Tag (e.g. work)" aria-label="Tag" maxlength="24">
+      <button class="add" type="submit">Add</button>
+    </div>
+  </form>
+  <button class="fab" id="fab" aria-label="Add task">+</button>
+
+  <div class="chips" id="lists" role="tablist" aria-label="Lists"></div>
+  <div class="tabs" id="tabs">
+    <button data-f="all" class="on">All</button><button data-f="active">Active</button><button data-f="done">Done</button>
+  </div>
+  <div class="row tools">
+    <input type="search" id="search" placeholder="Search…" aria-label="Search tasks">
+    <select id="sort" aria-label="Sort"><option value="manual">Manual</option><option value="due">Due date</option><option value="pri">Priority</option></select>
+    <select id="tagf" aria-label="Filter by tag"><option value="">All tags</option></select>
+    <button class="chip fixed" id="group" aria-pressed="false" title="Group by Overdue / Today / Upcoming / Someday">Group</button>
+  </div>
+
+  <ul id="list"></ul>
+  <div class="foot"><span id="left"></span><button class="link" id="clear"></button></div>
+
+  <div class="panel" id="history" hidden></div>
+  <div class="panel" id="help" hidden>
+    <p><kbd>/</kbd> or <kbd>n</kbd> new task · <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> filters · <kbd>Ctrl</kbd>+<kbd>Z</kbd> undo · <kbd>Esc</kbd> leave field</p>
+    <p>Phone: swipe a row right to complete, left to delete. Double-click (or tap ⋯) to edit and see details.</p>
+    <p>Quick syntax: <kbd>today</kbd> <kbd>tomorrow</kbd> <kbd>in 3 days</kbd> <kbd>on fri</kbd> <kbd>at 5pm</kbd> <kbd>!high</kbd> <kbd>#tag</kbd> <kbd>every day</kbd> <kbd>every weekday</kbd> <kbd>every other week</kbd> <kbd>every 3 days</kbd></p>
+    <p>Reorder with ▲▼ or drag (Manual sort, no filters). <button class="link" id="unpin" hidden>Remove PIN</button></p>
+    <p>The PIN is a privacy screen only; tasks are not encrypted on the device.</p>
+  </div>
+</main>
+
+<div id="lock" hidden>
+  <form id="lockForm" autocomplete="off">
+    <h2>🔒 Locked</h2>
+    <input type="password" id="pinin" inputmode="numeric" placeholder="PIN" aria-label="PIN" autocomplete="off">
+    <button class="add" type="submit">Unlock</button>
+    <p id="pinerr" role="alert"></p>
+  </form>
+</div>
+<div class="toast" id="toast" role="status"><span id="toastMsg"></span><button id="toastBtn"></button></div>
+<div class="sr" id="live" aria-live="polite"></div>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
